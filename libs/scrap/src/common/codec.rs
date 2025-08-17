@@ -1,8 +1,22 @@
-use std::{
+use std::sync::{Arc, Mutex};\nuse std::{
     collections::HashMap,
     ops::{Deref, DerefMut},
     sync::{Arc, Mutex},
     time::Instant,
+};
+
+// Importaciones corregidas con hbb_common completo
+use hbb_common::{
+    anyhow::{anyhow, bail, Context},
+    config::{option2bool, Config, PeerConfig},
+    lazy_static,
+    log,
+    message_proto::{
+        supported_decoding::PreferCodec, video_frame, Chroma, CodecAbility, EncodedVideoFrames,
+        SupportedDecoding, SupportedEncoding, VideoFrame,
+    },
+    sysinfo::System,
+    ResultType,
 };
 
 #[cfg(feature = "hwcodec")]
@@ -18,19 +32,7 @@ use crate::{
     CodecFormat, EncodeInput, EncodeYuvFormat, ImageRgb, ImageTexture,
 };
 
-use hbb_common::{
-    anyhow::anyhow,
-    bail,
-    config::{option2bool, Config, PeerConfig},
-    lazy_static, log,
-    message_proto::{
-        supported_decoding::PreferCodec, video_frame, Chroma, CodecAbility, EncodedVideoFrames,
-        SupportedDecoding, SupportedEncoding, VideoFrame,
-    },
-    sysinfo::System,
-    ResultType,
-};
-
+// LAZY_STATIC corregido con Arc<Mutex> explícito
 lazy_static::lazy_static! {
     static ref PEER_DECODINGS: Arc<Mutex<HashMap<i32, SupportedDecoding>>> = Default::default();
     static ref ENCODE_CODEC_FORMAT: Arc<Mutex<CodecFormat>> = Arc::new(Mutex::new(CodecFormat::VP9));
@@ -1148,3 +1150,4 @@ pub fn test_av1() {
         });
     });
 }
+

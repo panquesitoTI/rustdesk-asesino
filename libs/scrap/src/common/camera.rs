@@ -1,4 +1,4 @@
-use std::{
+use std::sync::{Arc, Mutex};\nuse std::{
     io,
     sync::{Arc, Mutex},
 };
@@ -281,3 +281,4 @@ impl TraitCapturer for CameraCapturer {
     #[cfg(feature = "vram")]
     fn set_output_texture(&mut self, _texture: bool) {}
 }
+
